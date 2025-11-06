@@ -1,0 +1,175 @@
+.container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    font-family: "Poppins", sans-serif;
+    color: #222;
+  }
+  
+  /* ===== CABEÇALHO ===== */
+  .header {
+    text-align: center;
+    padding: 50px 20px 20px;
+  }
+  
+  .titulo {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  
+  /* ===== CONTEÚDO PRINCIPAL ===== */
+  .conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 40px 80px;
+    flex-wrap: wrap;
+  }
+  
+  .formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 60%;
+  }
+  
+  .formulario label {
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #444;
+  }
+  
+  .formulario input {
+    background-color: #f3f3f3;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #333;
+    width: 100%;
+  }
+  
+  .botoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+  }
+  
+  .salvar {
+    background-color: #f3c13a;
+    color: #111;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .salvar:hover {
+    background-color: #e0ad2d;
+  }
+  
+  .sair {
+    background-color: #006b4f;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .sair:hover {
+    background-color: #015c44;
+  }
+  
+  /* ===== FOTO DE PERFIL ===== */
+  .fotoPerfil {
+    text-align: center;
+  }
+  
+  .fotoPerfil img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+  }
+  
+  .alterarFoto {
+    background: none;
+    color: #bfa100;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  
+  .alterarFoto:hover {
+    color: #d4af37;
+  }
+  
+  /* ===== RODAPÉ ===== */
+  .footer {
+    background-color: #1a1a1a;
+    color: #eee;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 40px 20px;
+    margin-top: 60px;
+  }
+  
+  .footer h4 {
+    color: #bfa100;
+    margin-bottom: 10px;
+  }
+  
+  .footer p {
+    font-size: 14px;
+    color: #ccc;
+    margin: 3px 0;
+  }
+  
+  .botaoAmarelo {
+    margin-top: 10px;
+    background-color: #bfa100;
+    color: #111;
+    font-weight: bold;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .botaoAmarelo:hover {
+    background-color: #d4af37;
+  }
+  
+  /* ===== RESPONSIVIDADE ===== */
+  @media (max-width: 768px) {
+    .conteudo {
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+  
+    .formulario {
+      width: 100%;
+    }
+  
+    .botoes {
+      justify-content: center;
+    }
+  
+    .footer {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  }
+  

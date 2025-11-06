@@ -1,0 +1,300 @@
+/* ===== Container geral ===== */
+.container {
+  max-width: 1100px;
+  margin: 100px auto 60px;
+  padding: 20px;
+  font-family: "Poppins", sans-serif;
+  color: #333;
+}
+
+/* ===== Título e subtítulo ===== */
+.titulo {
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: center;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.subtitulo {
+  text-align: center;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+/* ===== Estrutura principal ===== */
+.areaPrincipal {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* ===== Lista de Itens ===== */
+.itens {
+  flex: 2;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.tituloSessao {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+  color: #444;
+}
+
+/* ===== Cada item ===== */
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+  padding: 15px 0;
+  transition: all 0.2s ease;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.imgProduto {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.infoProduto {
+  flex: 1;
+  margin-left: 15px;
+}
+
+.infoProduto h3 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.infoProduto p {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* ===== Controle de quantidade ===== */
+.controles {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  gap: 15px;
+}
+
+.quantidade {
+  display: flex;
+  align-items: center;
+  background: #f3f3f3;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.quantidade button {
+  background: none;
+  border: none;
+  padding: 6px 10px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.quantidade span {
+  padding: 4px 12px;
+  font-weight: 500;
+}
+
+.remover {
+  border: none;
+  background: none;
+  color: #d9534f;
+  cursor: pointer;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.remover:hover {
+  color: #b52b27;
+}
+
+.preco {
+  font-weight: 600;
+  color: #333;
+  min-width: 90px;
+  text-align: right;
+}
+
+/* ===== Resumo ===== */
+.resumo {
+  flex: 1;
+  background: #fafafa;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  min-width: 280px;
+}
+
+.tituloResumo {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.linha {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e5e5e5;
+  margin: 15px 0;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  color: #111;
+}
+
+.freteGratis {
+  color: #27ae60;
+  font-size: 0.9rem;
+  margin: 10px 0 15px;
+  text-align: center;
+}
+
+/* ===== Botões ===== */
+.botaoComprar,
+.botaoPagamentos {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 8px;
+}
+
+.botaoComprar {
+  background: #222;
+  color: #fff;
+}
+
+.botao{
+  text-decoration: none;
+  color: white;
+}
+
+.botaoComprar:hover {
+  background: #444;
+}
+
+.botaoPagamentos {
+  background: #f5f5f5;
+  color: #222;
+}
+
+.botaoPagamentos:hover {
+  background: #e2e2e2;
+}
+
+/* ===== Endereço ===== */
+/* ===== Formulário de Edição de Endereço ===== */
+.formEndereco {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.formEndereco input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+
+.formEndereco input:focus {
+  outline: none;
+  border-color: #d4af37;
+}
+
+.botoesEndereco {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.botaoSalvar {
+  background-color: #d4af37;
+  color: #000;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.botaoSalvar:hover {
+  background-color: #c09b30;
+}
+
+.botaoCancelar {
+  background: none;
+  border: 1px solid #aaa;
+  color: #333;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.botaoCancelar:hover {
+  background-color: #f3f3f3;
+}
+
+/* ===== Informações adicionais ===== */
+.infoExtra {
+  text-align: center;
+  margin-top: 40px;
+  color: #555;
+}
+
+.infoExtra p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 900px) {
+  .areaPrincipal {
+    flex-direction: column;
+  }
+
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .preco {
+    align-self: flex-end;
+  }
+
+  .resumo {
+    width: 100%;
+  }
+}

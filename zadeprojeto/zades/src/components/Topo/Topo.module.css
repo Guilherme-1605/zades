@@ -1,0 +1,108 @@
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 30px;
+  background-color: #fff;
+  border-bottom: 1px solid #ddd;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* === LOGO === */
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #bfa033;
+  letter-spacing: 1px;
+  font-family: "Poppins", sans-serif;
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+
+.logoLink {
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo h1:hover {
+  transform: scale(1.05);
+  color: #d4af37;
+}
+
+
+/* Menu */
+.menu {
+  display: flex;
+  gap: 25px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #222;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.menu a:hover {
+  color: #bfa033;
+}
+
+/* Ícones */
+.icones {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.icones button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #222;
+  transition: color 0.3s;
+  padding: 4px;
+}
+
+.icones button:hover {
+  color: #bfa033;
+}
+
+.icones button svg {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  color: inherit;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .topo {
+    flex-direction: column;
+    padding: 10px 20px;
+  }
+
+  .menu {
+    margin-top: 8px;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .icones {
+    margin-top: 8px;
+  }
+}

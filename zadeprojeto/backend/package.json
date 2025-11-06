@@ -1,0 +1,29 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node src/index.js",
+    "studio": "npx prisma studio",
+    "migrate": "npx prisma migrate dev --name init",
+    "generate": "npx prisma generate"
+  },
+  "keywords": [],
+  "author": "Guilherme, Raissa, Yago e Welliton",
+  "license": "ISC",
+  "description": "Backend do projeto Zade, com Express, Prisma e MySQL",
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "prisma": "^6.18.0"
+  },
+  "prisma": {
+    "schema": "prisma/schema.prisma"
+  }
+}

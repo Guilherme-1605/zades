@@ -1,0 +1,100 @@
+.container {
+  background-color: #fff;
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.titulo {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #222;
+}
+
+.progresso {
+  position: relative;
+  width: 90%;
+  max-width: 700px;
+  margin-top: 30px;
+}
+
+.barra {
+  position: absolute;
+  top: 25px;
+  left: 0;
+  height: 6px;
+  background-color: #d4af37;
+  border-radius: 4px;
+  transition: width 1s ease-in-out;
+  z-index: 1;
+}
+
+.etapas {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.etapa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #aaa;
+  width: 25%;
+  text-align: center;
+  transition: color 0.3s;
+}
+
+.etapa.ativa {
+  color: #000;
+}
+
+.icone {
+  background-color: #f0f0f0;
+  border: 3px solid #ccc;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  transition: all 0.4s ease;
+}
+
+.etapa.ativa .icone {
+  background-color: #d4af37;
+  border-color: #d4af37;
+  color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.etapa p {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.msgFinal {
+  margin-top: 50px;
+  font-size: 1.2rem;
+  color: #2d7a2d;
+  font-weight: 600;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

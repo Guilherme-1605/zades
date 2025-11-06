@@ -1,0 +1,167 @@
+/* Container principal: duas colunas */
+.loginSection {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+/* Lado esquerdo: imagem (50%) */
+.imagemLateral {
+  flex: 1;
+  min-width: 320px;
+  background: url("../../../login-imagem.jpg") center/cover no-repeat;
+  position: relative;
+}
+
+/* Overlay escuro sobre a imagem (opcional) */
+.imagemLateral::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+/* Lado direito: card (50%) */
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* centraliza horizontalmente */
+  justify-content: center;  /* centraliza verticalmente */
+  background-color: #fff;
+  padding: 60px 50px;
+  position: relative;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Conteúdo interno do card (limite de largura) */
+.card > .formContainer {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Botão voltar (topo esquerda do card) */
+.voltar {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: transparent;
+  border: none;
+  color: #222;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.voltar:hover { color: #d4af37; }
+
+/* Título e subtítulo */
+.card h1 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #111;
+  text-align: center;
+  font-weight: 700;
+}
+
+.card p {
+  color: #555;
+  margin-bottom: 30px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Formulário */
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* inputs e botão ocupam 100% */
+  width: 100%;
+  max-width: 380px;
+  gap: 15px; /* espaçamento vertical */
+}
+
+/* Labels */
+.form label {
+  font-weight: 500;
+  color: #111;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+/* Campos do formulário */
+.form input {
+  padding: 10px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #f4f4f4;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
+  color: #111; /* ✅ texto visível */
+  caret-color: #111; /* ✅ cursor escuro */
+}
+
+.form input::placeholder {
+  color: #777; /* ✅ placeholder mais suave */
+}
+
+.form input:focus {
+  border: 1px solid #d4af37;
+  background-color: #fff;
+  color: #000;
+}
+
+/* Botão principal */
+.botao {
+  background-color: #d4af37;
+  color: #000;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.botao:hover {
+  background-color: #bfa033;
+  transform: scale(1.02);
+}
+
+.botao a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* Links abaixo do botão */
+.links {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  width: 100%;
+  max-width: 380px;
+}
+
+.links a {
+  color: #000;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.links a:hover {
+  color: #d4af37;
+}
+
+/* Responsividade: em telas pequenas empilha verticalmente */
+@media (max-width: 900px) {
+  .loginSection { flex-direction: column; }
+  .imagemLateral { height: 40vh; width: 100%; min-width: 0; }
+  .card { padding: 30px 20px; height: auto; }
+  .links { flex-direction: column; gap: 10px; align-items: center; }
+}

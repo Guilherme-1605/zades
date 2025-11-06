@@ -1,0 +1,234 @@
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    font-family: 'Cinzel', serif;
+    color: #000;
+    background-color: #faf9f7;
+  }
+  
+  /* Título */
+  .titulo {
+    text-align: center;
+    font-size: 2.8rem;
+    font-weight: 500;
+    color: #111;
+    margin-bottom: 60px;
+  }
+  
+  /* Lista */
+  .listaProdutos {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+  
+  /* Produto */
+  .itemCarrinho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    background: #fff;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+  }
+  
+  .itemCarrinho:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+  }
+  
+  .imgProduto {
+    width: 180px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-right: 20px;
+  }
+  
+  .infoProduto {
+    flex: 1;
+    margin-left: 20px;
+  }
+  
+  .infoProduto h2 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+  
+  .preco {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #000;
+    margin-bottom: 10px;
+  }
+  
+  .quantidade {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .quantidade label {
+    font-size: 0.95rem;
+  }
+  
+  .controleQtd {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  
+  .controleQtd button {
+    border: none;
+    background: #d4af37;
+    color: #000;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  
+  .controleQtd span {
+    padding: 5px 15px;
+    font-weight: 500;
+  }
+  
+  .remover {
+    margin-top: 15px;
+    background: #000;
+    color: #d4af37;
+    padding: 10px 25px;
+    border-radius: 25px;
+    border: 2px solid #d4af37;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .remover:hover {
+    background: #d4af37;
+    color: #000;
+  }
+  
+  /* Resumo de cada produto */
+  .resumo {
+    max-width: 250px;
+    padding-left: 20px;
+    border-left: 1px solid #e8e8e8;
+  }
+  
+  .resumo h3 {
+    font-size: 1rem;
+    color: #444;
+    margin-bottom: 5px;
+  }
+  
+  .resumo p {
+    font-size: 0.9rem;
+    color: #555;
+  }
+  
+  /* Divisor */
+  .divisor {
+    border: none;
+    height: 1px;
+    background: #ddd;
+  }
+  
+  /* Total */
+  .resumoFinal {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 50px;
+    gap: 25px;
+    font-size: 1.1rem;
+  }
+  
+  .botaoComprar {
+    background: #d4af37;
+    color: #000;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .botaoComprar:hover {
+    background: #000;
+    color: #d4af37;
+  }
+  
+  /* FOOTER */
+  .footer {
+    margin-top: 80px;
+    display: flex;
+    justify-content: space-around;
+    background: #111;
+    color: #fff;
+    padding: 50px 20px;
+  }
+  
+  .footer h4 {
+    color: #d4af37;
+    margin-bottom: 15px;
+  }
+  
+  .footer p {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  
+  .footer p:hover {
+    color: #d4af37;
+  }
+  
+  .botaoAmarelo {
+    background: #d4af37;
+    color: #000;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  
+  .botaoAmarelo:hover {
+    background: #fff;
+    color: #000;
+  }
+  
+  /* RESPONSIVO */
+  @media (max-width: 768px) {
+    .itemCarrinho {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  
+    .resumo {
+      border: none;
+      margin-top: 20px;
+      padding-left: 0;
+    }
+  
+    .footer {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  
+    .resumoFinal {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+  

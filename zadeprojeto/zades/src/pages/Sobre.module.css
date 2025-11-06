@@ -1,0 +1,102 @@
+/* Banner */
+.banner {
+    position: relative;
+    background-image: url('../../public/sobre-banner.jpg');
+     background-size: 100% auto;
+  background-repeat: no-repeat;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+  }
+  
+  .textoBanner h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+  }
+  
+  .textoBanner p {
+    font-size: 1.2rem;
+    margin-top: 8px;
+  }
+  
+  /* Seção Nossa História */
+  .historia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 80px 100px;
+    background-color: #f9f9f9;
+    flex-wrap: wrap;
+  }
+  
+  .texto {
+    flex: 1;
+    min-width: 320px;
+    color: #333;
+  }
+  
+  .texto h2 {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+    color: #000;
+  }
+  
+  .texto p {
+    margin-bottom: 14px;
+    line-height: 1.6;
+    font-size: 1rem;
+  }
+  
+  .botao {
+    background-color: #f4ce47;
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .botao:hover {
+    background-color: #d4af37;
+  }
+  
+  /* Imagem ao lado */
+  .imagem {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .imagem img {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Responsividade */
+  @media (max-width: 900px) {
+    .historia {
+      flex-direction: column-reverse;
+      padding: 60px 20px;
+    }
+  
+    .imagem img {
+      max-width: 90%;
+    }
+  
+    .texto h2 {
+      text-align: center;
+    }
+  
+    .botao {
+      display: block;
+      margin: 0 auto;
+    }
+  }
+  
