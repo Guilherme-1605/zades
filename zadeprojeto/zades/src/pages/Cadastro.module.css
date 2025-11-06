@@ -6,7 +6,7 @@
   font-family: "Poppins", sans-serif;
 }
 
-/* Imagem ou lado decorativo (opcional) */
+/* Imagem ou lado decorativo */
 .overlay {
   flex: 1;
   background: url("../../../cadastro-imagem.jpg") center/cover no-repeat;
@@ -23,6 +23,7 @@
   padding: 60px;
   background-color: #fff;
   box-shadow: -5px 0 20px rgba(0, 0, 0, 0.08);
+  position: relative;
 }
 
 /* Botão de voltar */
@@ -79,19 +80,26 @@
   margin-bottom: 4px;
 }
 
+/* Campos de entrada */
 .formulario input {
   padding: 10px 12px;
-  border: none;
+  border: 1px solid #ddd;
   border-radius: 6px;
-  background-color: #f4f4f4;
+  background-color: #f9f9f9;
   font-size: 0.95rem;
+  color: #000; /* <-- texto preto */
   outline: none;
   transition: all 0.2s ease;
+}
+
+.formulario input::placeholder {
+  color: #888; /* <-- placeholder cinza */
 }
 
 .formulario input:focus {
   border: 1px solid #d4af37;
   background-color: #fff;
+  box-shadow: 0 0 4px rgba(212, 175, 55, 0.3);
 }
 
 /* Botão principal */

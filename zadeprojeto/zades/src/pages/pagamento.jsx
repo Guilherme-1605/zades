@@ -19,7 +19,7 @@ export default function Pagamento() {
   return (
     <><Topo />  
     <div className={estilos.container}>
-     
+    
       <h1 className={estilos.titulo}>Pagamento</h1>
 
       <div className={estilos.caixa}>
