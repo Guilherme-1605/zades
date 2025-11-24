@@ -1,3 +1,4 @@
+/* CONTAINER GERAL */
 .container {
   width: 100%;
   min-height: 100vh;
@@ -9,6 +10,7 @@
   font-family: "Poppins", sans-serif;
 }
 
+/* BOTÃO VOLTAR */
 .voltar {
   align-self: flex-start;
   background: none;
@@ -24,22 +26,30 @@
   color: #b59f58;
 }
 
+/* CARD PRINCIPAL */
 .card {
   background: #fff;
-  border-radius: 14px;
-  box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+  border-radius: 16px;
+  box-shadow: 0 6px 35px rgba(0, 0, 0, 0.08);
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   max-width: 1000px;
   overflow: hidden;
 }
 
+/* IMAGEM DO PRODUTO */
 .imagem {
   width: 45%;
-  object-fit: cover;
+  max-width: 450px;         /* 🔥 Limita tamanho da imagem */
+  height: 100%;
+  max-height: 450px;        /* 🔥 Altura máxima */
+  object-fit: contain;      /* 🔥 Mostra a imagem inteira sem cortar */
+  background: #f3f3f3;
+  padding: 20px;
   border-right: 2px solid #eee;
 }
 
+/* ÁREA DE INFORMAÇÕES */
 .info {
   flex: 1;
   padding: 40px;
@@ -55,16 +65,19 @@
 
 .info h2 {
   color: #b59f58;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   margin: 10px 0 20px;
 }
 
+/* DESCRIÇÃO */
 .descricao {
   color: #555;
   line-height: 1.6;
   margin-bottom: 20px;
+  text-align: justify;
 }
 
+/* BOTÕES */
 .botoes {
   display: flex;
   gap: 20px;
@@ -73,12 +86,13 @@
 
 .comprar,
 .carrinho {
-  padding: 12px 25px;
-  border-radius: 8px;
+  padding: 14px 28px;
+  border-radius: 10px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
   border: none;
+  font-size: 1rem;
 }
 
 .comprar {
@@ -91,12 +105,7 @@
   color: #333;
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-
-.atalho {
-  text-decoration: none;
-  color: inherit;
+  gap: 10px;
 }
 
 .comprar:hover {
@@ -107,20 +116,42 @@
   background: #e6e6e6;
 }
 
-@media (max-width: 768px) {
+/* LINK DENTRO DO CARD */
+.atalho {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
   .card {
-    flex-direction: column;
+    flex-wrap: wrap;
   }
 
   .imagem {
     width: 100%;
+    max-height: 350px;
+    border-right: none;
+    border-bottom: 2px solid #eee;
   }
+}
 
+@media (max-width: 600px) {
   .info {
     padding: 20px;
   }
 
+  .info h1 {
+    font-size: 1.6rem;
+  }
+
   .botoes {
     flex-direction: column;
+    gap: 15px;
+  }
+
+  .comprar,
+  .carrinho {
+    width: 100%;
   }
 }

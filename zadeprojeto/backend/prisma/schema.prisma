@@ -7,67 +7,28 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+
+
 model admin {
   id      Int    @id @default(autoincrement())
   usuario String
   senha   String
 }
 
-model carrinho {
-  id         Int      @id @default(autoincrement())
-  usuarioId  Int
-  produtoId  Int
-  quantidade Int      @default(1)
-  criadoEm   DateTime @default(now())
-  produto    produto  @relation(fields: [produtoId], references: [id], map: "Carrinho_produtoId_fkey")
-  usuario    usuario  @relation(fields: [usuarioId], references: [id], map: "Carrinho_usuarioId_fkey")
-
-  @@index([produtoId], map: "Carrinho_produtoId_fkey")
-  @@index([usuarioId], map: "Carrinho_usuarioId_fkey")
-}
-
-model categoria {
-  id      Int       @id @default(autoincrement())
-  nome    String
-  produto produto[]
-}
-
-model curtida {
-  id        Int      @id @default(autoincrement())
-  usuarioId Int
-  produtoId Int
-  criadoEm  DateTime @default(now())
-  produto   produto  @relation(fields: [produtoId], references: [id], map: "Curtida_produtoId_fkey")
-  usuario   usuario  @relation(fields: [usuarioId], references: [id], map: "Curtida_usuarioId_fkey")
-
-  @@unique([usuarioId, produtoId], map: "Curtida_usuarioId_produtoId_key")
-  @@index([produtoId], map: "Curtida_produtoId_fkey")
-}
-
-model itempedido {
-  id            Int     @id @default(autoincrement())
-  pedidoId      Int
-  produtoId     Int
-  quantidade    Int
-  precoUnitario Float
-  pedido        pedido  @relation(fields: [pedidoId], references: [id], map: "ItemPedido_pedidoId_fkey")
-  produto       produto @relation(fields: [produtoId], references: [id], map: "ItemPedido_produtoId_fkey")
-
-  @@index([pedidoId], map: "ItemPedido_pedidoId_fkey")
-  @@index([produtoId], map: "ItemPedido_produtoId_fkey")
-}
-
-model pedido {
-  id              Int           @id @default(autoincrement())
-  usuarioId       Int
-  total           Float
-  status          pedido_status @default(PENDENTE)
-  enderecoEntrega String?
-  dataPedido      DateTime      @default(now())
-  itempedido      itempedido[]
-  usuario         usuario       @relation(fields: [usuarioId], references: [id], map: "Pedido_usuarioId_fkey")
-
-  @@index([usuarioId], map: "Pedido_usuarioId_fkey")
+model usuario {
+  id               Int          @id @default(autoincrement())
+  nome             String
+  email            String       @unique
+  senha            String
+  telefone         String?
+  foto             String?
+  endereco         String?
+  criadoEm         DateTime     @default(now())
+  carrinho         carrinho[]
+  curtida          curtida[]
+  pedido           pedido[]
+  resetToken       String?
+  resetTokenExpira DateTime?
 }
 
 model produto {
@@ -78,26 +39,69 @@ model produto {
   imagem      String?
   estoque     Int          @default(0)
   categoriaId Int?
+  categoria   categoria?   @relation(fields: [categoriaId], references: [id])
   carrinho    carrinho[]
   curtida     curtida[]
   itempedido  itempedido[]
-  categoria   categoria?   @relation(fields: [categoriaId], references: [id], map: "Produto_categoriaId_fkey")
-
-  @@index([categoriaId], map: "Produto_categoriaId_fkey")
 }
 
-model usuario {
-  id       Int        @id @default(autoincrement())
-  nome     String
-  email    String     @unique(map: "Usuario_email_key")
-  senha    String
-  telefone String?
-  foto     String?
-  endereco String?
-  criadoEm DateTime   @default(now())
-  carrinho carrinho[]
-  curtida  curtida[]
-  pedido   pedido[]
+model categoria {
+  id      Int       @id @default(autoincrement())
+  nome    String
+  produto produto[]
+}
+
+model carrinho {
+  id         Int      @id @default(autoincrement())
+  usuarioId  Int
+  produtoId  Int
+  quantidade Int      @default(1)
+  criadoEm   DateTime @default(now())
+  usuario    usuario  @relation(fields: [usuarioId], references: [id])
+  produto    produto  @relation(fields: [produtoId], references: [id])
+
+  @@index([usuarioId])
+  @@index([produtoId])
+}
+
+model curtida {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int
+  produtoId Int
+  criadoEm  DateTime @default(now())
+  usuario   usuario  @relation(fields: [usuarioId], references: [id])
+  produto   produto  @relation(fields: [produtoId], references: [id])
+
+  @@unique([usuarioId, produtoId])
+  @@index([produtoId])
+}
+
+model pedido {
+  id               Int           @id @default(autoincrement())
+  usuarioId        Int
+  total            Float
+  status           pedido_status @default(PENDENTE)
+  enderecoEntrega  String?
+  metodoPagamento  String?       // Ex: PIX, Cartão, Dinheiro
+  observacoes      String?       // Observações do cliente
+  dataPedido       DateTime      @default(now())
+  usuario          usuario       @relation(fields: [usuarioId], references: [id])
+  itempedido       itempedido[]  @relation("PedidoItens")
+
+  @@index([usuarioId])
+}
+
+model itempedido {
+  id            Int      @id @default(autoincrement())
+  pedidoId      Int
+  produtoId     Int
+  quantidade    Int
+  precoUnitario Float
+  pedido        pedido   @relation("PedidoItens", fields: [pedidoId], references: [id])
+  produto       produto  @relation(fields: [produtoId], references: [id])
+
+  @@index([pedidoId])
+  @@index([produtoId])
 }
 
 enum pedido_status {

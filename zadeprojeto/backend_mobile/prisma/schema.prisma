@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model admin {
+  id      Int    @id @default(autoincrement())
+  usuario String
+  senha   String
+}
+
+model usuario {
+  id               Int          @id @default(autoincrement())
+  nome             String
+  email            String       @unique
+  senha            String
+  telefone         String?
+  foto             String?
+  endereco         String?
+  criadoEm         DateTime     @default(now())
+  carrinho         carrinho[]
+  curtida          curtida[]
+  pedido           pedido[]
+  resetToken       String?
+  resetTokenExpira DateTime?
+}
+
+model produto {
+  id          Int          @id @default(autoincrement())
+  nome        String
+  descricao   String?
+  preco       Float
+  imagem      String?
+  estoque     Int          @default(0)
+  categoriaId Int?
+  categoria   categoria?   @relation(fields: [categoriaId], references: [id])
+  carrinho    carrinho[]
+  curtida     curtida[]
+  itempedido  itempedido[]
+}
+
+model categoria {
+  id      Int       @id @default(autoincrement())
+  nome    String
+  produto produto[]
+}
+
+model carrinho {
+  id         Int      @id @default(autoincrement())
+  usuarioId  Int
+  produtoId  Int
+  quantidade Int      @default(1)
+  criadoEm   DateTime @default(now())
+  usuario    usuario  @relation(fields: [usuarioId], references: [id])
+  produto    produto  @relation(fields: [produtoId], references: [id])
+
+  @@index([usuarioId])
+  @@index([produtoId])
+}
+
+model curtida {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int
+  produtoId Int
+  criadoEm  DateTime @default(now())
+  usuario   usuario  @relation(fields: [usuarioId], references: [id])
+  produto   produto  @relation(fields: [produtoId], references: [id])
+
+  @@unique([usuarioId, produtoId])
+  @@index([produtoId])
+}
+
+model pedido {
+  id               Int           @id @default(autoincrement())
+  usuarioId        Int
+  total            Float
+  status           pedido_status @default(PENDENTE)
+  enderecoEntrega  String?
+  metodoPagamento  String?       // Ex: PIX, Cartão, Dinheiro
+  observacoes      String?       // Observações do cliente
+  dataPedido       DateTime      @default(now())
+  usuario          usuario       @relation(fields: [usuarioId], references: [id])
+  itempedido       itempedido[]  @relation("PedidoItens")
+
+  @@index([usuarioId])
+}
+
+model itempedido {
+  id            Int      @id @default(autoincrement())
+  pedidoId      Int
+  produtoId     Int
+  quantidade    Int
+  precoUnitario Float
+  pedido        pedido   @relation("PedidoItens", fields: [pedidoId], references: [id])
+  produto       produto  @relation(fields: [produtoId], references: [id])
+
+  @@index([pedidoId])
+  @@index([produtoId])
+}
+
+enum pedido_status {
+  PENDENTE
+  PAGO
+  ENVIADO
+  ENTREGUE
+  CANCELADO
+}

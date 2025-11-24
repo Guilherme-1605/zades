@@ -1,67 +1,69 @@
-import { useLocation, useNavigate, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import estilos from "./ProdutoDetalhe.module.css";
-import { AiOutlineShoppingCart } from "react-icons/ai";
-import Topo from "../components/Topo";
-import Footer from "../components/Footer";
+import { useParams } from "react-router-dom";
 
 export default function ProdutoDetalhe() {
-  const location = useLocation();
-  
-  const navigate = useNavigate();
-  const produto = location.state; // Recebe os dados do produto clicado
+  const { id } = useParams();
+  const [produto, setProduto] = useState(null);
+  const [erro, setErro] = useState(null);
 
-  if (!produto) {
-    return (
-      <div className={estilos.erro}>
-        <p>Produto não encontrado.</p>
-        <button onClick={() => navigate("/produtos")}>Voltar</button>
-      </div>
-    );
+  useEffect(() => {
+    async function carregarProduto() {
+      try {
+        const res = await fetch(`http://localhost:5000/produtos/${id}`);
+
+        if (!res.ok) {
+          setErro("Produto não encontrado");
+          return;
+        }
+
+        const data = await res.json();
+        setProduto(data);
+      } catch (error) {
+        console.error("Erro ao carregar produto:", error);
+        setErro("Falha na conexão com o servidor.");
+      }
+    }
+
+    carregarProduto();
+  }, [id]);
+
+  if (erro) {
+    return <h2 style={{ textAlign: "center", marginTop: 40 }}>{erro}</h2>;
   }
 
+  if (!produto) {
+    return <h2 style={{ textAlign: "center", marginTop: 40 }}>Carregando...</h2>;
+  }
+
+  const precoFormatado =
+    produto.preco ? Number(produto.preco).toFixed(2) : "0.00";
+
   return (
-    <>
-        <Topo />
-    <div className={estilos.container}>
-      <button className={estilos.voltar} onClick={() => navigate("/produtos")}>
-        ← Voltar
-      </button>
+    <div className={estilos["produto-detalhe-container"]}>
+      <div className={estilos["produto-detalhe-card"]}>
+        
+        <div className={estilos["produto-detalhe-imagem"]}>
+          <img
+            src={`http://localhost:5000${produto.imagem}`}
+            alt={produto.nome}
+            onError={(e) => (e.target.src = "/placeholder.png")}
+          />
+        </div>
 
-      <div className={estilos.card}>
-        <img src={produto.img} alt={produto.nome} className={estilos.imagem} />
-
-        <div className={estilos.info}>
+        <div className={estilos["produto-detalhe-info"]}>
           <h1>{produto.nome}</h1>
-          <h2>{produto.preco}</h2>
+          <h2>R$ {precoFormatado}</h2>
+          <p>{produto.descricao}</p>
 
-          <p className={estilos.descricao}>
-            Este é um {produto.nome.toLowerCase()}, perfeito para quem busca elegância e conforto.
-            Produzido com materiais de alta qualidade, combina estilo e sofisticação para todas as ocasiões.
-          </p>
-
-          <p><strong>Quantidade disponível:</strong> 150</p>
-
-          <div className={estilos.botoes}>
-           <div className={estilos.botoes}>
-  <button
-    className={estilos.comprar}
-    onClick={() => navigate("/finalizarcompra")}
-  >
-    Comprar Agora
-  </button>
-
-  <button
-    className={estilos.carrinho}
-    onClick={() => navigate("/carrinho")}
-  >
-    <AiOutlineShoppingCart size={20} /> Adicionar ao Carrinho
-  </button>
-</div>
+          <div className={estilos["produto-detalhe-botoes"]}>
+            <button className={estilos["btn-comprar"]}>Comprar Agora</button>
+            <button className={estilos["btn-carrinho"]}>
+              🛒 Adicionar ao Carrinho
+            </button>
           </div>
         </div>
       </div>
     </div>
-    <Footer />
-    </>
   );
 }

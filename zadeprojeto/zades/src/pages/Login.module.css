@@ -158,6 +158,25 @@
   color: #d4af37;
 }
 
+.googleBtn {
+  background-color: white;
+  border: 1px solid #ccc;
+  color: #444;
+  font-size: 16px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 15px;
+  width: 100%;
+}
+
+.googleBtn:hover {
+  background-color: #f8f8f8;
+  border-color: #999;
+}
+
+
 /* Responsividade: em telas pequenas empilha verticalmente */
 @media (max-width: 900px) {
   .loginSection { flex-direction: column; }

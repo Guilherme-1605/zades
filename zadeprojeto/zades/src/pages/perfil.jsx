@@ -1,169 +1,183 @@
+import React, { useEffect, useState } from "react";
 import estilos from "./Perfil.module.css";
-import { Link } from "react-router-dom";
 import Topo from "../components/Topo";
 import Footer from "../components/Footer";
-import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+
+import {
+  User,
+  Shield,
+  MapPin,
+  Heart,
+  Receipt,
+  MessageSquare,
+  ShoppingCart,
+} from "lucide-react";
 
 export default function Perfil() {
+  const navigate = useNavigate();
+  const backendURL = "http://localhost:5000";
+
+  // estado
   const [usuario, setUsuario] = useState(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isEditing, setIsEditing] = useState(false);
-  const [editData, setEditData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  // fallback caso backend caia
+  const MOCK = {
+    nome: "Usuário",
+    email: "email@exemplo.com"
+  };
 
   useEffect(() => {
-    const usuarioId = localStorage.getItem("usuarioId");
-    if (usuarioId) {
-      fetch(`http://localhost:5000/usuarios/${usuarioId}`)
-        .then((res) => res.json())
-        .then((data) => {
-          setUsuario({
-            ...data,
-            foto: data.foto || "/perfil.png",
-            endereco: data.endereco || "Não informado",
-          });
-          setEditData({
-            ...data,
-            foto: data.foto || "/perfil.png",
-            endereco: data.endereco || "Não informado",
-          });
-        })
-        .catch((err) => console.error("Erro ao buscar usuário:", err));
+    let mounted = true;
+    setLoading(true);
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      navigate("/login");
+      return;
     }
-  }, []);
 
-  const abrirModal = () => {
-    setEditData(usuario);
-    setIsEditing(false);
-    setIsModalOpen(true);
-  };
-
-  const fecharModal = () => setIsModalOpen(false);
-  const ativarEdicao = () => setIsEditing(true);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setEditData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleFotoChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const imageUrl = URL.createObjectURL(file);
-      setEditData((prev) => ({ ...prev, foto: imageUrl }));
-    }
-  };
-
-  const resetFoto = () => setEditData({ ...editData, foto: usuario.foto });
-
-  const salvarAlteracoes = async () => {
-    try {
-      const usuarioId = localStorage.getItem("usuarioId");
-      if (!usuarioId) return;
-
-      const response = await fetch(`http://localhost:5000/usuarios/${usuarioId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(editData),
-      });
-
-      if (!response.ok) {
-        const erroData = await response.json();
-        alert("Erro ao salvar: " + erroData.erro);
-        return;
+    fetch(`${backendURL}/usuario/me`, {
+      headers: {
+        "Authorization": `Bearer ${token}`
       }
+    })
+      .then(async (res) => {
+        if (!res.ok) throw new Error("Erro ao carregar usuário");
+        return await res.json();
+      })
+      .then((data) => {
+        if (!mounted) return;
+        setUsuario(data);
+      })
+      .catch((err) => {
+        console.warn("Falha ao buscar usuário, usando mock.", err);
+        if (mounted) setUsuario(MOCK);
+      })
+      .finally(() => mounted && setLoading(false));
 
-      const data = await response.json();
-      setUsuario(data);
-      setIsModalOpen(false);
-      setIsEditing(false);
-      alert("Perfil atualizado com sucesso!");
-    } catch (error) {
-      console.error("Erro ao salvar alterações:", error);
-      alert("Erro de conexão. Tente novamente.");
-    }
-  };
+    return () => {
+      mounted = false;
+    };
+  }, [navigate]);
 
-  if (!usuario) return <p>Carregando perfil...</p>;
+  if (loading) {
+    return (
+      <>
+        <Topo />
+        <div className={estilos.container}>
+          <p style={{ padding: 40, textAlign: "center" }}>
+            Carregando informações…
+          </p>
+        </div>
+        <Footer />
+      </>
+    );
+  }
+
+  if (!usuario) {
+    return (
+      <>
+        <Topo />
+        <div className={estilos.container}>
+          <p style={{ padding: 40, textAlign: "center" }}>
+            Não foi possível carregar os dados.
+          </p>
+        </div>
+        <Footer />
+      </>
+    );
+  }
+
+  const primeiraLetra = (nome) => nome?.split(" ")[0][0];
+  const segundaLetra = (nome) => nome?.split(" ")[1]?.[0];
 
   return (
     <>
       <Topo />
       <div className={estilos.container}>
-        <div className={estilos.banner}>
-          <img src="/banner.png" alt="Banner" />
-        </div>
 
+        {/* CARD PERFIL */}
         <div className={estilos.cardPerfil}>
           <div className={estilos.avatarContainer}>
-            <img className={estilos.avatar} src={usuario.foto} alt="Perfil" />
+            <div className={estilos.avatarCircle}>
+              <span>
+                {primeiraLetra(usuario.nome)}
+                {segundaLetra(usuario.nome)}
+              </span>
+            </div>
+
             <div className={estilos.infoNome}>
               <h2>{usuario.nome}</h2>
               <p>{usuario.email}</p>
             </div>
           </div>
-
-          <button className={estilos.botaoEditar} onClick={abrirModal}>
-            ✏️ Editar Perfil
-          </button>
-
-          <div className={estilos.infoContainer}>
-            <p><strong>Endereço:</strong> {usuario.endereco}</p>
-            <p><strong>Telefone:</strong> {usuario.telefone}</p>
-          </div>
         </div>
 
-        <div className={estilos.atalhos}>
-          <h3>Atalhos</h3>
-          <div className={estilos.gridAtalhos}>
-            <Link className={estilos.atalho} to="/carrinho">🛒 Carrinho</Link>
-            <Link className={estilos.atalho} to="/curtidos">❤️ Curtidos</Link>
-            <Link className={estilos.atalho} to="/historicopedidos">📜 Histórico</Link>
-            <Link className={estilos.atalho} to="/andamentopedido">💳 Pedidos</Link>
-            <Link className={estilos.atalho} to="/configuracoesconta">⚙️ Configurações</Link>
-          </div>
-        </div>
-
-        {isModalOpen && editData && (
-          <div className={estilos.modalOverlay}>
-            <div className={estilos.modal}>
-              <button className={estilos.fechar} onClick={fecharModal}>×</button>
-              <h2>Editar Perfil</h2>
-
-              <div className={estilos.modalContent}>
-                <div className={estilos.fotoContainer}>
-                  <img src={editData.foto} alt="Preview" />
-                  {isEditing && (
-                    <div className={estilos.fotoBotoes}>
-                      <label className={estilos.botaoFoto}>
-                        Alterar foto
-                        <input type="file" accept="image/*" onChange={handleFotoChange} hidden />
-                      </label>
-                      <button className={estilos.botaoFoto} onClick={resetFoto}>Resetar</button>
-                    </div>
-                  )}
-                </div>
-
-                <label>Nome</label>
-                <input type="text" name="nome" value={editData.nome} onChange={handleChange} disabled={!isEditing} />
-
-                <label>E-mail</label>
-                <input type="email" name="email" value={editData.email} onChange={handleChange} disabled={!isEditing} />
-
-                <label>Telefone</label>
-                <input type="text" name="telefone" value={editData.telefone} onChange={handleChange} disabled={!isEditing} />
-
-                <label>Endereço</label>
-                <input type="text" name="endereco" value={editData.endereco} onChange={handleChange} disabled={!isEditing} />
-
-                {!isEditing ? (
-                  <button className={estilos.botaoEditarModal} onClick={ativarEdicao}>✏️ Editar</button>
-                ) : (
-                  <button className={estilos.botaoSalvar} onClick={salvarAlteracoes}>💾 Salvar Alterações</button>
-                )}
-              </div>
+        {/* SEÇÕES */}
+        <div className={estilos.gridSecoes}>
+          <div className={estilos.cardSecao} onClick={() => navigate("ConfiguracoesConta")}>
+            <User className={estilos.icone} />
+            <div>
+              <h4>Suas informações</h4>
+              <p>Nome de preferência e seus dados pessoais.</p>
             </div>
           </div>
-        )}
+
+          <div className={estilos.cardSecao} onClick={() => navigate("Carrinho")}>
+            <ShoppingCart className={estilos.icone} />
+            <div>
+              <h4>Meu carrinho</h4>
+              <p>Produtos adicionados e ainda não comprados.</p>
+            </div>
+          </div>
+
+          <div className={estilos.cardSecao} onClick={() => navigate("Curtidos")}>
+            <Heart className={estilos.icone} />
+            <div>
+              <h4>Meus curtidos</h4>
+              <p>Favoritos salvos.</p>
+            </div>
+          </div>
+
+          <div className={estilos.cardSecao} onClick={() => navigate("HistoricoPedidos")}>
+            <Receipt className={estilos.icone} />
+            <div>
+              <h4>Histórico de pedidos</h4>
+              <p>Pedidos já realizados.</p>
+            </div>
+          </div>
+
+          <div className={estilos.cardSecao}>
+            <MapPin className={estilos.icone} />
+            <div>
+              <h4>Endereços</h4>
+              <p>Gerencie seus endereços.</p>
+            </div>
+          </div>
+
+          <div className={estilos.cardSecao}>
+            <Shield className={estilos.icone} />
+            <div>
+              <h4>Privacidade</h4>
+              <p>Gerencie seus dados e permissões.</p>
+            </div>
+          </div>
+
+          <div className={estilos.cardSecao}>
+            <MessageSquare className={estilos.icone} />
+            <div>
+              <h4>Comunicações</h4>
+              <p>Notificações e preferências.</p>
+            </div>
+          </div>
+        </div>
+
+        <p className={estilos.cancelarConta}>
+          Você pode <a href="/">cancelar sua conta</a> quando quiser.
+        </p>
       </div>
       <Footer />
     </>

@@ -24,7 +24,7 @@ export default function AndamentoPedido() {
   return (
     <><Topo />  
     <div className={estilos.container}>
-     
+    
       <h1 className={estilos.titulo}>Andamento do Pedido</h1>
 
       <div className={estilos.progresso}>

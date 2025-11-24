@@ -1,216 +1,215 @@
 .container {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    background-color: #fff;
-    font-family: "Poppins", sans-serif;
-    color: #222;
-  }
-
-  .topo {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0px 30px;
-  background-color: #fff;
-  border-bottom: 1px solid #ddd;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
   width: 100%;
-  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  font-family: "Poppins", sans-serif;
+  color: #222;
+}
+
+.topo {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 0px 30px;
+background-color: #fff;
+border-bottom: 1px solid #ddd;
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+z-index: 1000;
+width: 100%;
+font-family: 'Poppins', sans-serif;
 }
 
 /* Marca */
 .logo h1 {
-  color: #bfa033;
-  font-size: 1.4rem;
-  font-weight: 700;
+color: #bfa033;
+font-size: 1.4rem;
+font-weight: 700;
 }
 
 /* Menu */
 .menu {
-  display: flex;
- 
- 
+display: flex;
+
+
 }
 
 .menu a {
-  text-decoration: none;
-  color: #222;
-  font-size: 0.95rem;
-  transition: color 0.3s ease;
+text-decoration: none;
+color: #222;
+font-size: 0.95rem;
+transition: color 0.3s ease;
 }
 
 .menu a:hover {
-  color: #bfa033;
+color: #bfa033;
 }
 
 
-  
-  /* ===== SEÇÃO HERO ===== */
+
+/* ===== SEÇÃO HERO ===== */
+.hero {
+  position: relative;
+  background: url("../../../public/inicio-banner.jpg") center/cover no-repeat;
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.textoHero {
+  position: relative;
+  z-index: 1;
+}
+
+.textoHero h1 {
+  font-size: 64px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.textoHero p {
+  font-size: 22px;
+  margin-bottom: 25px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.botaoHero {
+  background-color: #f3c13a;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 28px;
+  color: #000000;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.botaoHero:hover {
+  background-color: #e0ad2d;
+}
+
+/* ===== HISTÓRIA ===== */
+.historia {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 35px 80px;
+  flex-wrap: wrap;
+  background-color: #f9f9f9;
+}
+
+.texto {
+  width: 50%;
+}
+
+.texto h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #111;
+}
+
+.texto p {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.botaoAmarelo {
+  background-color: #f3c13a;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  font-weight: 600;
+  color: #111;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.botaoAmarelo a {
+  text-decoration: none;
+  color: #111;
+}
+
+.botaoAmarelo:hover {
+  background-color: #e0ad2d;
+}
+
+.imagem {
+  width: 40%;
+  display: flex;
+  justify-content: center;
+}
+
+.imagem img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* ===== RODAPÉ ===== */
+.footer {
+  background-color: #1a1a1a;
+  color: #eee;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 50px 20px;
+  margin-top: 60px;
+}
+
+.footer h4 {
+  color: #f3c13a;
+  margin-bottom: 12px;
+}
+
+.footer p {
+  font-size: 14px;
+  color: #ccc;
+  margin: 5px 0;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
   .hero {
-    position: relative;
-    background: url("../../../public/inicio-banner.jpg") center/cover no-repeat;
-    height: 80vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #fff;
-  }
-  
-  .overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.45);
-  }
-  
-  .textoHero {
-    position: relative;
-    z-index: 1;
-  }
-  
-  .textoHero h1 {
-    font-size: 64px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    font-family: 'Times New Roman', Times, serif;
-  }
-  
-  .textoHero p {
-    font-size: 22px;
-    margin-bottom: 25px;
-    font-family: 'Times New Roman', Times, serif;
-  }
-  
-  .botaoHero {
-    background-color: #f3c13a;
-    border: none;
-    border-radius: 25px;
-    padding: 12px 28px;
-    color: #000000;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s ease;
-  }
-  
-  .botaoHero:hover {
-    background-color: #e0ad2d;
-  }
-  
-  /* ===== HISTÓRIA ===== */
-  .historia {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 35px 80px;
-    flex-wrap: wrap;
-    background-color: #f9f9f9;
-  }
-  
-  .texto {
-    width: 50%;
-  }
-  
-  .texto h2 {
-    font-size: 32px;
-    margin-bottom: 20px;
-    color: #111;
-  }
-  
-  .texto p {
-    font-size: 16px;
-    color: #555;
-    margin-bottom: 20px;
-    line-height: 1.6;
-  }
-  
-  .botaoAmarelo {
-    background-color: #f3c13a;
-    border: none;
-    border-radius: 25px;
-    padding: 10px 20px;
-    font-weight: 600;
-    color: #111;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+    height: 60vh;
+    padding: 20px;
   }
 
-  .botaoAmarelo a {
-    text-decoration: none;
-    color: #111;
+  .textoHero h1 {
+    font-size: 42px;
   }
-  
-  .botaoAmarelo:hover {
-    background-color: #e0ad2d;
+
+  .historia {
+    flex-direction: column;
+    padding: 40px 20px;
   }
-  
-  .imagem {
-    width: 40%;
-    display: flex;
-    justify-content: center;
-  }
-  
-  .imagem img {
+
+  .texto, .imagem {
     width: 100%;
-    max-width: 400px;
-    border-radius: 12px;
-    object-fit: cover;
+    text-align: center;
   }
-  
-  /* ===== RODAPÉ ===== */
+
   .footer {
-    background-color: #1a1a1a;
-    color: #eee;
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    padding: 50px 20px;
-    margin-top: 60px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
-  
-  .footer h4 {
-    color: #f3c13a;
-    margin-bottom: 12px;
-  }
-  
-  .footer p {
-    font-size: 14px;
-    color: #ccc;
-    margin: 5px 0;
-  }
-  
-  /* ===== RESPONSIVIDADE ===== */
-  @media (max-width: 768px) {
-    .hero {
-      height: 60vh;
-      padding: 20px;
-    }
-  
-    .textoHero h1 {
-      font-size: 42px;
-    }
-  
-    .historia {
-      flex-direction: column;
-      padding: 40px 20px;
-    }
-  
-    .texto, .imagem {
-      width: 100%;
-      text-align: center;
-    }
-  
-    .footer {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-  }
-  
+}

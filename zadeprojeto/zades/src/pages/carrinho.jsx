@@ -1,127 +1,144 @@
-import { useState } from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import estilos from "./Carrinho.module.css";
 import Footer from "../components/Footer";
 import Topo from "../components/Topo";
-import { Link, useNavigate } from "react-router-dom";
 
-
+const API_URL = "http://localhost:5000";
 
 export default function Carrinho() {
-    const navigate = useNavigate();
-  const [produtos, setProdutos] = useState([
-    {
-      id: 1,
-      nome: "Blazer Bege",
-      preco: 380.0,
-      imagem: "../../blazer1.jpg",
-      descricao: "Blazer de Linho Bege com Botões Dourados, Tam M",
-      qtd: 1,
-    },
-    {
-      id: 2,
-      nome: "Calça Pantalona",
-      preco: 290.0,
-      imagem: "../../calca1.jpg",
-      descricao: "Calça Pantalona Azul Serenity, Feminina, Tam P",
-      qtd: 1,
-    },
-  ]);
+  const navigate = useNavigate();
+  const [itens, setItens] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const usuarioId = localStorage.getItem("usuarioId");
 
-  // Aumentar ou diminuir quantidade
-  const alterarQtd = (id, delta) => {
-    setProdutos((prev) =>
-      prev.map((p) =>
-        p.id === id
-          ? { ...p, qtd: Math.max(1, p.qtd + delta) } // mínimo 1
-          : p
-      )
-    );
-  };
+  // 🔹 Carrega o carrinho
+  async function carregarCarrinho() {
+    try {
+      if (!usuarioId) {
+        setItens(JSON.parse(localStorage.getItem("carrinho")) || []);
+        setLoading(false);
+        return;
+      }
 
-  // Remover produto
-  const removerProduto = (id) => {
-    setProdutos(produtos.filter((p) => p.id !== id));
-  };
+      const resposta = await axios.get(`${API_URL}/carrinho/${usuarioId}`);
+      setItens(resposta.data);
+    } catch (erro) {
+      console.error("Erro ao carregar carrinho:", erro);
+    } finally {
+      setLoading(false);
+    }
+  }
 
-  // Calcular total
-  const total = produtos
-    .reduce((acc, p) => acc + p.preco * p.qtd, 0)
-    .toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-    });
+  // 🔹 Alterar quantidade
+  async function alterarQuantidade(itemId, novaQtd) {
+    if (novaQtd < 1) return;
+    try {
+      await axios.put(`${API_URL}/carrinho/${itemId}`, { quantidade: novaQtd });
+      setItens((prev) =>
+        prev.map((item) =>
+          item.id === itemId ? { ...item, quantidade: novaQtd } : item
+        )
+      );
+    } catch (erro) {
+      console.error("Erro ao atualizar quantidade:", erro);
+    }
+  }
+
+  // 🔹 Remover item
+  async function removerItem(itemId) {
+    try {
+      await axios.delete(`${API_URL}/carrinho/${itemId}`);
+      setItens((prev) => prev.filter((item) => item.id !== itemId));
+    } catch (erro) {
+      console.error("Erro ao remover item:", erro);
+    }
+  }
+
+  // 🔹 Calcular total
+  const total = itens.reduce(
+    (soma, item) => soma + (item.produto?.preco || 0) * item.quantidade,
+    0
+  );
+
+  // 🔹 Ir para pagamento
+  function irParaPagamento() {
+    localStorage.setItem("carrinho", JSON.stringify(itens));
+    navigate("/pagamento");
+  }
+
+  useEffect(() => {
+    carregarCarrinho();
+  }, []);
+
+  if (loading) return <p>Carregando carrinho...</p>;
 
   return (
     <>
-      <Topo />
-      
-      <div className={estilos.container}>
-        <h1 className={estilos.titulo}>Carrinho de Compras</h1>
+          <Topo />
+    <div className={estilos.container}>
+      <h1 className={estilos.titulo}>Seu Carrinho</h1>
 
-        {produtos.length === 0 ? (
-          <p className={estilos.vazio}>Seu carrinho está vazio 🛍️</p>
-        ) : (
+      {itens.length === 0 ? (
+        <p>Seu carrinho está vazio.</p>
+      ) : (
+        <>
           <div className={estilos.listaProdutos}>
-            {produtos.map((p) => (
-              <div key={p.id} className={estilos.itemCarrinho}>
+            {itens.map((item) => (
+              <div key={item.id} className={estilos.itemCarrinho}>
                 <img
-                  src={p.imagem}
-                  alt={p.nome}
+                  src={item.produto?.imagem || "/sem-imagem.png"}
+                  alt={item.produto?.nome}
                   className={estilos.imgProduto}
                 />
 
                 <div className={estilos.infoProduto}>
-                  <h2>{p.nome}</h2>
+                  <h2>{item.produto?.nome}</h2>
                   <p className={estilos.preco}>
-                    {p.preco.toLocaleString("pt-BR", {
-                      style: "currency",
-                      currency: "BRL",
-                    })}
+                    R$ {item.produto?.preco?.toFixed(2)}
                   </p>
 
                   <div className={estilos.quantidade}>
                     <label>Quantidade:</label>
                     <div className={estilos.controleQtd}>
-                      <button onClick={() => alterarQtd(p.id, -1)}>-</button>
-                      <span>{p.qtd}</span>
-                      <button onClick={() => alterarQtd(p.id, 1)}>+</button>
+                      <button onClick={() => alterarQuantidade(item.id, item.quantidade - 1)}>-</button>
+                      <span>{item.quantidade}</span>
+                      <button onClick={() => alterarQuantidade(item.id, item.quantidade + 1)}>+</button>
                     </div>
                   </div>
 
                   <button
                     className={estilos.remover}
-                    onClick={() => removerProduto(p.id)}
+                    onClick={() => removerItem(item.id)}
                   >
                     Remover
                   </button>
                 </div>
 
                 <div className={estilos.resumo}>
-                  <h3>Resumo do Pedido</h3>
+                  <h3>Subtotal</h3>
                   <p>
-                    <strong>Descrição:</strong> {p.descricao}
+                    R${" "}
+                    {(item.produto?.preco * item.quantidade).toFixed(2)}
                   </p>
                 </div>
               </div>
             ))}
           </div>
-        )}
 
-        {/* Rodapé do Carrinho */}
-        {produtos.length > 0 && (
+          <hr className={estilos.divisor} />
+
           <div className={estilos.resumoFinal}>
-            <p>
-              Itens: <strong>{produtos.length}</strong>
-            </p>
-            <p>
-              Total: <strong>{total}</strong>
-            </p>
-            <button className={estilos.botaoComprar}><Link className={estilos.atalho} to="/finalizarcompra">Finalizar Compra</Link></button>
+            <span>Total: <strong>R$ {total.toFixed(2)}</strong></span>
+            <button className={estilos.botaoComprar} onClick={irParaPagamento}>
+              Finalizar Compra
+            </button>
           </div>
-        )}
-      </div>
-
-      <Footer />
+        </>
+      )}
+    </div>
+    <Footer />
     </>
   );
 }

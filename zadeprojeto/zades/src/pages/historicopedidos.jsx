@@ -1,87 +1,119 @@
-import { useState } from "react";
+import React, { useEffect, useState } from "react";
 import estilos from "./HistoricoPedidos.module.css";
 import Footer from "../components/Footer";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Topo from "../components/Topo";
+import axios from "axios";
 
 export default function HistoricoPedidos() {
-  const navigate = useNavigate();
+  const [pedidos, setPedidos] = useState([]);
   const [curtidos, setCurtidos] = useState([]);
+  const [carregando, setCarregando] = useState(true);
 
-  const pedidos = [
-    {
-      id: 1,
-      nome: "Blazer Bege",
-      preco: "R$320,00",
-      imagem: "../../blazer1.jpg",
-      descricao: "Blazer Bege de Botões, Feminino, Tam M",
-    },
-    {
-      id: 2,
-      nome: "Calça Pantalona",
-      preco: "R$300,00",
-      imagem: "../../calca1.jpg",
-      descricao: "Calça Pantalona Azul Midi, Feminina, Tam P",
-    },
-    {
-      id: 3,
-      nome: "Blazer Branco",
-      preco: "R$340,00",
-      imagem: "../../blazer3.jpg",
-      descricao: "Blazer Preto Elegante, Feminino, Tam G",
-    },
-  ];
+  const usuarioId = localStorage.getItem("usuarioId");
+
+  // 🧩 Buscar pedidos do backend
+  useEffect(() => {
+    async function carregarPedidos() {
+      if (!usuarioId) {
+        alert("Você precisa estar logado para ver seus pedidos.");
+        setCarregando(false);
+        return;
+      }
+
+      try {
+        const resposta = await axios.get(
+          `http://localhost:5000/pedidos?usuarioId=${usuarioId}`
+        );
+        setPedidos(resposta.data);
+      } catch (erro) {
+        console.error("Erro ao carregar pedidos:", erro);
+        alert("Não foi possível carregar seus pedidos.");
+      } finally {
+        setCarregando(false);
+      }
+    }
+
+    carregarPedidos();
+  }, [usuarioId]);
+
+  // 💖 Curtir/descurtir pedidos (localStorage)
+  useEffect(() => {
+    const curtidosSalvos = JSON.parse(localStorage.getItem("pedidosCurtidos")) || [];
+    setCurtidos(curtidosSalvos);
+  }, []);
 
   const alternarCurtida = (id) => {
+    let atualizados;
     if (curtidos.includes(id)) {
-      setCurtidos(curtidos.filter((c) => c !== id));
+      atualizados = curtidos.filter((c) => c !== id);
     } else {
-      setCurtidos([...curtidos, id]);
+      atualizados = [...curtidos, id];
     }
+    setCurtidos(atualizados);
+    localStorage.setItem("pedidosCurtidos", JSON.stringify(atualizados));
   };
+
+  if (carregando) return <p className={estilos.carregando}>Carregando pedidos...</p>;
 
   return (
     <>
-    <Topo />
-    <div className={estilos.container}>
-      <h1 className={estilos.titulo}>Histórico de Pedidos</h1>
+      <Topo />
+      <div className={estilos.container}>
+        <h1 className={estilos.titulo}>Histórico de Pedidos</h1>
 
-      <div className={estilos.gridPedidos}>
-        {pedidos.map((p) => (
-          <div key={p.id} className={estilos.cardPedido}>
-            <button
-              className={`${estilos.coracao} ${
-                curtidos.includes(p.id) ? estilos.curtido : ""
-              }`}
-              onClick={() => alternarCurtida(p.id)}
-            >
-              ♥
-            </button>
+        {pedidos.length === 0 ? (
+          <p className={estilos.semPedidos}>Você ainda não fez nenhum pedido.</p>
+        ) : (
+          <div className={estilos.gridPedidos}>
+            {pedidos.map((pedido) => (
+              <div key={pedido.id} className={estilos.cardPedido}>
+                <button
+                  className={`${estilos.coracao} ${
+                    curtidos.includes(pedido.id) ? estilos.curtido : ""
+                  }`}
+                  onClick={() => alternarCurtida(pedido.id)}
+                >
+                  ♥
+                </button>
 
-            <img src={p.imagem} alt={p.nome} className={estilos.imgProduto} />
+                <div className={estilos.info}>
+                  <h2>Pedido #{pedido.id}</h2>
+                  <p><strong>Status:</strong> {pedido.status}</p>
+                  <p><strong>Total:</strong> R$ {pedido.total.toFixed(2)}</p>
+                  <p><strong>Data:</strong> {new Date(pedido.dataPedido).toLocaleDateString()}</p>
 
-            <div className={estilos.info}>
-              <h2>{p.nome}</h2>
-              <p className={estilos.preco}>{p.preco}</p>
+                  <div className={estilos.resumo}>
+                    <h3>Itens do Pedido:</h3>
+                    <ul>
+                      {pedido.itempedido.map((item) => (
+                        <li key={item.id} className={estilos.itemPedido}>
+                          <img
+                            src={item.produto?.imagem || "/sem-imagem.png"}
+                            alt={item.produto?.nome}
+                            className={estilos.imgProduto}
+                          />
+                          <div>
+                            <p>{item.produto?.nome}</p>
+                            <p>
+                              {item.quantidade}x R$ {item.precoUnitario.toFixed(2)}
+                            </p>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-              <div className={estilos.resumo}>
-                <h3>Resumo do pedido</h3>
-                <p>
-                  <strong>Descrição:</strong> {p.descricao}
-                </p>
+                  <Link to="/carrinho" className={estilos.botaoComprar}>
+                    Comprar Novamente
+                  </Link>
+                </div>
               </div>
-
-              <button className={estilos.botaoComprar}>
-                <Link className={estilos.botao} to="/carrinho">Comprar Novamente</Link>
-              </button>
-            </div>
+            ))}
           </div>
-        ))}
+        )}
       </div>
-
-      
-    </div>
-    <Footer />
+      <Footer />
     </>
   );
 }

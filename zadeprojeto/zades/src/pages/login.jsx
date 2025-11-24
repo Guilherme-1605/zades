@@ -3,12 +3,27 @@ import estilos from "./Login.module.css";
 import Footer from "../components/Footer";
 import React, { useState } from "react";
 
+import { signInWithPopup } from "firebase/auth";
+import { auth, provider } from "../firebase/firebase";
+
+// 🔗 URL fixa do backend
+const API_URL = "http://localhost:5000";
+
 export default function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [carregando, setCarregando] = useState(false);
 
+  // 🔒 Função para salvar dados do usuário no localStorage
+  const salvarUsuarioLocal = (usuario, tipo = "usuario") => {
+    localStorage.setItem("tipoUsuario", tipo);
+    localStorage.setItem("usuarioId", usuario.id);
+    localStorage.setItem("usuarioNome", usuario.nome);
+    localStorage.setItem("usuarioEmail", usuario.email);
+  };
+
+  // 🔐 Login manual (email/senha)
   const handleLogin = async (e) => {
     e.preventDefault();
 
@@ -19,11 +34,12 @@ export default function Login() {
 
     setCarregando(true);
 
-    // 🔐 Login do admin (opcional)
-    const ADMIN_EMAIL = "admin@loja.com";
-    const ADMIN_SENHA = "admin123";
-    if (email === ADMIN_EMAIL && senha === ADMIN_SENHA) {
-      localStorage.setItem("tipoUsuario", "admin");
+    // 🧠 Login do admin (local)
+    if (email === "admin@loja.com" && senha === "admin123") {
+      salvarUsuarioLocal(
+        { id: 0, nome: "Administrador", email: "admin@loja.com" },
+        "admin"
+      );
       alert("Bem-vindo, administrador!");
       navigate("/admin");
       setCarregando(false);
@@ -31,8 +47,7 @@ export default function Login() {
     }
 
     try {
-      // Chama o backend
-      const response = await fetch("http://localhost:5000/usuarios/login", {
+      const response = await fetch(`${API_URL}/usuarios/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, senha }),
@@ -41,15 +56,11 @@ export default function Login() {
       const data = await response.json();
 
       if (!response.ok) {
-        // Mostra erro retornado pelo backend
-        alert(data.erro);
-        setCarregando(false);
+        alert(data.erro || "Email ou senha inválidos.");
         return;
       }
 
-      // Login bem-sucedido
-      localStorage.setItem("tipoUsuario", "usuario");
-      localStorage.setItem("usuarioId", data.id); // opcional, útil para pegar info do usuário
+      salvarUsuarioLocal(data);
       alert(`Bem-vindo, ${data.nome}!`);
       navigate("/produtos");
     } catch (error) {
@@ -57,6 +68,32 @@ export default function Login() {
       alert("Erro de conexão. Tente novamente.");
     } finally {
       setCarregando(false);
+    }
+  };
+
+  // 🔥 Login com Google (Firebase)
+  const handleGoogleLogin = async () => {
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const token = await result.user.getIdToken();
+
+      const response = await fetch(`${API_URL}/usuarios/login-google`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) throw new Error(data.erro || "Erro ao logar com Google");
+
+      const usuario = data.usuario || data;
+      salvarUsuarioLocal(usuario);
+      alert(`Bem-vindo, ${usuario.nome}!`);
+      navigate("/produtos");
+    } catch (error) {
+      console.error("Erro ao autenticar com Google:", error);
+      alert("Erro ao autenticar com Google.");
     }
   };
 
@@ -82,22 +119,18 @@ export default function Login() {
             <input
               type="email"
               id="email"
-              name="email"
-              placeholder="Digite seu e-mail"
-              required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              required
             />
 
             <label htmlFor="senha">Senha:</label>
             <input
               type="password"
               id="senha"
-              name="senha"
-              placeholder="Digite sua senha"
-              required
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
+              required
             />
 
             <button type="submit" className={estilos.botao} disabled={carregando}>
@@ -105,10 +138,14 @@ export default function Login() {
             </button>
 
             <div className={estilos.links}>
-              <a href="#">Esqueci a senha</a>
+              <Link to="/EsqueciSenha">Esqueci a senha</Link>
               <Link to="/cadastro">Cadastrar</Link>
             </div>
           </form>
+
+          <button onClick={handleGoogleLogin} className={estilos.googleBtn}>
+            Entrar com Google
+          </button>
         </div>
       </section>
 
